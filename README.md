@@ -48,6 +48,34 @@ To learn more about developing your project with Expo, look at the following res
 - [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
 - [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
 
+## Tests
+
+Les tests unitaires sont exécutés avec Jest et peuvent être lancés indépendamment de
+l'application Expo.
+
+```bash
+npm test
+```
+
+Sur Windows, si les scripts PowerShell sont bloqués, utiliser :
+
+```bash
+npm.cmd test -- --runInBand
+```
+
+### Convention
+
+- Les tests se trouvent à côté du code métier qu'ils vérifient, dans `src/features/`.
+- Le fichier de test reprend le nom du fichier testé avec le suffixe `.test.ts` ou
+  `.test.tsx`, par exemple `calculateProgress.test.ts`.
+- Chaque suite commence par `describe` et contient des cas `it` ou `it.each` isolés.
+- Chaque cas suit autant que possible la structure Arrange -> Act -> Assert.
+- Les tests métier ne démarrent pas Expo et ne dépendent pas de l'interface React Native.
+- Les dépendances externes, comme Supabase, sont mockées uniquement dans les tests
+  qui en ont besoin. Les mocks restent locaux au fichier de test.
+- Les comportements attendus sont vérifiés avec `expect`, sans appeler de vraie API
+  ou de base de données.
+
 ## Join the community
 
 Join our community of developers creating universal apps.
