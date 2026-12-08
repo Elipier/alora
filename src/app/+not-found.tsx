@@ -1,7 +1,12 @@
 import { Link, Stack } from "expo-router";
 import { StyleSheet, View } from "react-native";
+import { typography, type ThemeColors } from "../theme/tokens";
+import { useThemeColors } from "../theme/useThemeColors";
 
 export default function NotFoundScreen(): React.JSX.Element {
+  const themeColors = useThemeColors();
+  const styles = createStyles(themeColors);
+
   return (
     <>
       <Stack.Screen options={{ title: "Not found" }} />
@@ -14,17 +19,21 @@ export default function NotFoundScreen(): React.JSX.Element {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (
+  themeColors: ThemeColors,
+): ReturnType<typeof StyleSheet.create> =>
+  StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#25292e",
+    backgroundColor: themeColors.background,
     alignItems: "center",
     justifyContent: "center",
   },
 
   button: {
-    fontSize: 20,
+    fontFamily: typography.fontFamilies.bodyMedium,
+    fontSize: typography.sizes.lg,
     textDecorationLine: "underline",
-    color: "#fff",
+    color: themeColors.accent,
   },
 });

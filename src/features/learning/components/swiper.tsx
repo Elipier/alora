@@ -2,6 +2,8 @@ import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import Swiper from "react-native-deck-swiper";
 import CardOutline from "./card";
+import { spacing, typography, type ThemeColors } from "../../../theme/tokens";
+import { useThemeColors } from "../../../theme/useThemeColors";
 
 type Sentence = {
   cp_name: string;
@@ -18,6 +20,8 @@ type SentenceListProps = {
 export default function PhraseSwiper({
   sentences,
 }: SentenceListProps): React.JSX.Element {
+  const themeColors = useThemeColors();
+  const styles = createStyles(themeColors);
   const [swipedCount, setSwipedCount] = useState(0);
   const [isComplete, setIsComplete] = useState(false);
 
@@ -64,22 +68,27 @@ export default function PhraseSwiper({
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (
+  themeColors: ThemeColors,
+): ReturnType<typeof StyleSheet.create> =>
+  StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#25292e",
-    paddingTop: 16,
+    backgroundColor: themeColors.accent,
+    paddingTop: spacing.lg,
   },
   title: {
-    color: "#fff",
-    fontSize: 22,
+    color: themeColors.textInverse,
+    fontFamily: typography.fontFamilies.display,
+    fontSize: typography.sizes.xl,
     fontWeight: "700",
     textAlign: "center",
   },
   progress: {
-    color: "#c6c8cb",
-    fontSize: 14,
-    marginTop: 8,
+    color: themeColors.tabInactive,
+    fontFamily: typography.fontFamilies.body,
+    fontSize: typography.sizes.sm,
+    marginTop: spacing.sm,
     textAlign: "center",
   },
   cardSlot: {
@@ -88,11 +97,11 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   completeMessage: {
-    color: "#fff",
-    fontSize: 18,
-    fontWeight: "600",
-    marginHorizontal: 24,
-    marginTop: 48,
+    color: themeColors.textInverse,
+    fontFamily: typography.fontFamilies.bodySemiBold,
+    fontSize: typography.sizes.md,
+    marginHorizontal: spacing.xxl,
+    marginTop: spacing.section,
     textAlign: "center",
   },
 });

@@ -1,12 +1,35 @@
 import { supabase } from "../../../services/supabase/supabase";
 import fetchSentences from "./fetchSentences";
 import { it, expect } from "@jest/globals";
+import type { PostgrestError } from "@supabase/supabase-js";
 
-jest.mock("../../../services/supabase/supabase", () => ({
-  supabase: { rpc: jest.fn() },
-}));
+declare const jest: typeof import("@jest/globals").jest;
+
+jest.mock("../../../services/supabase/supabase", (): unknown => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { jest: jestGlobals } = require("@jest/globals") as typeof import("@jest/globals");
+  return { supabase: { rpc: jestGlobals.fn() } };
+});
 
 const rpcMock = jest.mocked(supabase.rpc);
+
+const createPostgrestError = (
+  code: string,
+  message: string,
+): PostgrestError => ({
+  code,
+  message,
+  details: "blabla",
+  hint: "blabla",
+  name: "PostgrestError",
+  toJSON: () => ({
+    name: "PostgrestError",
+    code,
+    message,
+    details: "blabla",
+    hint: "blabla",
+  }),
+});
 
 rpcMock.mockResolvedValue({
   data: [],
@@ -50,12 +73,7 @@ it("should return a permission error", async () => {
   // Act
   rpcMock.mockResolvedValueOnce({
     data: null,
-    error: {
-      code: "42501",
-      message: "blabla",
-      details: "blabla",
-      hint: "blabla",
-    },
+    error: createPostgrestError("42501", "blabla"),
     count: null,
     status: 403,
     statusText: "Forbidden",
@@ -85,12 +103,7 @@ it("should return a network error", async () => {
   // Act
   rpcMock.mockResolvedValueOnce({
     data: null,
-    error: {
-      code: "57014",
-      message: "blabla",
-      details: "blabla",
-      hint: "blabla",
-    },
+    error: createPostgrestError("57014", "blabla"),
     count: null,
     status: 408,
     statusText: "Timeout",

@@ -1,18 +1,26 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Tabs } from "expo-router";
+import { typography } from "../../theme/tokens";
+import { useThemeColors } from "../../theme/useThemeColors";
+
 export default function TabLayout(): React.JSX.Element {
+  const themeColors = useThemeColors();
+
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: "#ffd33d",
-        tabBarInactiveTintColor: "#fff",
+        tabBarActiveTintColor: themeColors.accent,
+        tabBarInactiveTintColor: themeColors.tabInactive,
         headerStyle: {
-          backgroundColor: "#25292e",
+          backgroundColor: themeColors.accent,
         },
         headerShadowVisible: false,
-        headerTintColor: "#fff",
+        headerTintColor: themeColors.textInverse,
         tabBarStyle: {
-          backgroundColor: "#25292e",
+          backgroundColor: themeColors.accent,
+        },
+        tabBarLabelStyle: {
+          fontFamily: typography.fontFamilies.bodyMedium,
         },
       }}
     >

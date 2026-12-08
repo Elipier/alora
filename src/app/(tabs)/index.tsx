@@ -4,6 +4,8 @@ import fetchSentences, {
   type FetchReviewSessionParams,
 } from "../../features/learning/services/fetchSentences";
 import type { AsyncState } from "../../services/result";
+import { radii, spacing, typography, type ThemeColors } from "../../theme/tokens";
+import { useThemeColors } from "../../theme/useThemeColors";
 
 import { useState } from "react";
 import {
@@ -43,6 +45,8 @@ const formulationToSentence = (
 };
 
 export default function GetSentences(): React.JSX.Element {
+  const themeColors = useThemeColors();
+  const styles = createStyles(themeColors);
   const [state, setState] = useState<AsyncState<ReviewSessionFormulation[]>>({
     status: "idle",
   });
@@ -94,25 +98,35 @@ export default function GetSentences(): React.JSX.Element {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (
+  themeColors: ThemeColors,
+): ReturnType<typeof StyleSheet.create> =>
+  StyleSheet.create({
   container: {
-    padding: 24,
-    paddingTop: 70,
-    gap: 16,
+    flex: 1,
+    padding: spacing.xxl,
+    paddingTop: spacing.section + spacing.xxxl,
+    gap: spacing.lg,
+    backgroundColor: themeColors.background,
   },
   title: {
-    fontSize: 24,
-    fontWeight: "bold",
+    fontFamily: typography.fontFamilies.display,
+    fontSize: typography.sizes.xxl,
+    lineHeight: typography.lineHeights.xxl,
+    color: themeColors.textPrimary,
   },
   message: {
-    marginTop: 16,
+    marginTop: spacing.lg,
+    fontFamily: typography.fontFamilies.body,
+    color: themeColors.textSecondary,
   },
   error: {
-    color: "red",
+    fontFamily: typography.fontFamilies.body,
+    color: themeColors.error,
   },
   card: {
-    padding: 16,
-    backgroundColor: "#eeeeee",
-    borderRadius: 8,
+    padding: spacing.lg,
+    backgroundColor: themeColors.surface,
+    borderRadius: radii.sm,
   },
 });

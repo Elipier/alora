@@ -1,7 +1,12 @@
 import { Link } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
+import { typography, type ThemeColors } from "../../theme/tokens";
+import { useThemeColors } from "../../theme/useThemeColors";
 
 export default function About(): React.JSX.Element {
+  const themeColors = useThemeColors();
+  const styles = createStyles(themeColors);
+
   return (
     <View style={styles.container}>
       <Text style={styles.text}>About screen</Text>
@@ -12,19 +17,24 @@ export default function About(): React.JSX.Element {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (
+  themeColors: ThemeColors,
+): ReturnType<typeof StyleSheet.create> =>
+  StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#25292e",
+    backgroundColor: themeColors.background,
     alignItems: "center",
     justifyContent: "center",
   },
   text: {
-    color: "#fff",
+    color: themeColors.textPrimary,
+    fontFamily: typography.fontFamilies.body,
   },
   button: {
-    fontSize: 20,
+    fontFamily: typography.fontFamilies.bodyMedium,
+    fontSize: typography.sizes.lg,
     textDecorationLine: "underline",
-    color: "#fff",
+    color: themeColors.accent,
   },
 });

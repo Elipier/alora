@@ -1,4 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
+import { elevation, radii, spacing, typography, type ThemeColors } from "../../../theme/tokens";
+import { useThemeColors } from "../../../theme/useThemeColors";
 
 type CardOutlineProps = {
   target_text: string;
@@ -11,6 +13,9 @@ export default function CardOutline({
   cp_name,
   source_text,
 }: CardOutlineProps): React.JSX.Element {
+  const themeColors = useThemeColors();
+  const styles = createStyles(themeColors);
+
   return (
     <View style={styles.card}>
       <Text style={styles.category}>{cp_name}</Text>
@@ -22,47 +27,46 @@ export default function CardOutline({
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (
+  themeColors: ThemeColors,
+): ReturnType<typeof StyleSheet.create> =>
+  StyleSheet.create({
   card: {
-    backgroundColor: "#fff",
-    borderColor: "#0a57e7",
-    borderRadius: 12,
-    borderWidth: 2,
-    padding: 16,
+    backgroundColor: themeColors.surfaceElevated,
+    borderColor: themeColors.accent,
+    borderRadius: radii.lg,
+    borderWidth: 1,
+    padding: spacing.lg,
     height: "50%",
     width: "90%",
     alignItems: "stretch",
     alignSelf: "center",
+    ...elevation.md,
   },
   category: {
-    fontFamily: "System",
-    fontSize: 12,
-    fontStyle: "normal",
-    fontWeight: "500",
-    letterSpacing: 0.4,
+    fontFamily: typography.fontFamilies.bodyMedium,
+    fontSize: typography.sizes.xs,
+    letterSpacing: typography.letterSpacing.wide,
     textAlign: "left",
-    color: "#667085",
+    color: themeColors.textSecondary,
   },
   targetContainer: {
     flex: 1,
     justifyContent: "center",
   },
   target: {
-    fontFamily: "System",
-    fontSize: 28,
-    fontStyle: "normal",
+    fontFamily: typography.fontFamilies.heading,
+    fontSize: typography.sizes.xxl,
     fontWeight: "700",
-    lineHeight: 36,
+    lineHeight: 40,
     textAlign: "center",
-    color: "#000",
+    color: themeColors.textPrimary,
   },
   source: {
-    fontFamily: "System",
-    fontSize: 14,
-    fontStyle: "normal",
-    fontWeight: "400",
-    lineHeight: 20,
+    fontFamily: typography.fontFamilies.body,
+    fontSize: typography.sizes.sm,
+    lineHeight: typography.lineHeights.sm,
     textAlign: "center",
-    color: "#667085",
+    color: themeColors.textSecondary,
   },
 });
