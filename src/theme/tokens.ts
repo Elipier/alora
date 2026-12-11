@@ -32,6 +32,18 @@ export type ThemeColors = {
   overlay: string;
 };
 
+export const textColorRoles = {
+  textPrimary: "textPrimary",
+  textSecondary: "textSecondary",
+  textInverse: "textInverse",
+  accent: "accent",
+  success: "success",
+  warning: "warning",
+  error: "error",
+} satisfies Record<string, keyof ThemeColors>;
+
+export type TextColorRole = keyof typeof textColorRoles;
+
 export const lightColors: ThemeColors = {
   background: palette.ivory,
   surface: "#FFFDF7",

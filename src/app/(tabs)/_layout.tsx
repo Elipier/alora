@@ -52,6 +52,24 @@ export default function TabLayout(): React.JSX.Element {
           ),
         }}
       />
+      {__DEV__
+        ? [
+            <Tabs.Screen
+              key="dev"
+              name="dev"
+              options={{
+                title: "UI",
+                tabBarIcon: ({ color, focused }) => (
+                  <Ionicons
+                    name={focused ? "color-palette" : "color-palette-outline"}
+                    color={typeof color === "string" ? color : "#fff"}
+                    size={24}
+                  />
+                ),
+              }}
+            />,
+          ]
+        : []}
     </Tabs>
   );
 }
