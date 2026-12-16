@@ -1,5 +1,10 @@
+import { useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import Button, {
+  type ButtonSize,
+  type ButtonVariant,
+} from "../../../components/ui/Button";
 import Text, { type TextVariant } from "../../../components/ui/Text";
 import {
   radii,
@@ -22,11 +27,19 @@ const sampleParagraph =
   "Alora vous aide à apprendre des phrases utiles, à votre rythme et dans des situations de la vie quotidienne. Revenez pratiquer un peu chaque jour.";
 
 export default function UIDemoScreen(): React.JSX.Element {
+  const [demoLoading, setDemoLoading] = useState(false);
   const themeColors = useThemeColors();
   const sectionStyle = [
     styles.section,
     { backgroundColor: themeColors.surface },
   ];
+
+  const buttonVariants: ButtonVariant[] = [
+    "primary",
+    "secondary",
+    "tertiary",
+  ];
+  const buttonSizes: ButtonSize[] = ["small", "medium"];
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -38,8 +51,137 @@ export default function UIDemoScreen(): React.JSX.Element {
           Démonstration UI
         </Text>
         <Text variant="body" color="textSecondary">
-          Aperçu du composant Text d’Alora et de ses propriétés principales.
+          Aperçu des composants Text et Button d’Alora.
         </Text>
+
+        <View style={sectionStyle}>
+          <Text variant="subheading">Button — variantes et tailles</Text>
+          {buttonVariants.map((variant) => (
+            <View key={variant} style={styles.buttonGroup}>
+              <Text variant="caption" color="textSecondary">
+                {variant}
+              </Text>
+              <View style={styles.buttonRow}>
+                {buttonSizes.map((size) => (
+                  <Button
+                    key={`${variant}-${size}`}
+                    variant={variant}
+                    size={size}
+                    onPress={() => undefined}
+                  >
+                    Continuer
+                  </Button>
+                ))}
+              </View>
+              <View style={styles.buttonRow}>
+                <Button
+                  variant={variant}
+                  size="small"
+                  icon="check"
+                  onPress={() => undefined}
+                >
+                  Confirmer
+                </Button>
+                <Button
+                  variant={variant}
+                  size="small"
+                  icon="arrowRight"
+                  iconPosition="right"
+                  onPress={() => undefined}
+                >
+                  Détail
+                </Button>
+              </View>
+              <Button
+                variant={variant}
+                fullWidth
+                icon="arrowRight"
+                iconPosition="right"
+                onPress={() => undefined}
+              >
+                Continuer vers la phrase suivante
+              </Button>
+            </View>
+          ))}
+        </View>
+
+        <View style={sectionStyle}>
+          <Text variant="subheading">Button — états</Text>
+          <View style={styles.buttonRow}>
+            <Button onPress={() => undefined}>Normal</Button>
+            <Button disabled onPress={() => undefined}>
+              Disabled
+            </Button>
+            <Button loading icon="arrowRight" onPress={() => undefined}>
+              Loading
+            </Button>
+          </View>
+          <View style={styles.buttonRow}>
+            <Button variant="secondary" disabled onPress={() => undefined}>
+              Secondaire désactivé
+            </Button>
+            <Button variant="tertiary" disabled onPress={() => undefined}>
+              Tertiaire désactivé
+            </Button>
+          </View>
+          <Text variant="caption" color="textSecondary">
+            Maintenez un bouton interactif pour examiner son état pressed.
+            Utilisez Tab au clavier pour vérifier le focus Web.
+          </Text>
+        </View>
+
+        <View style={sectionStyle}>
+          <Text variant="subheading">Button — chargement piloté</Text>
+          <Button
+            variant="secondary"
+            fullWidth
+            onPress={() => setDemoLoading((isLoading) => !isLoading)}
+          >
+            {demoLoading
+              ? "Arrêter le chargement de démonstration"
+              : "Démarrer un chargement de démonstration"}
+          </Button>
+          <Button
+            variant="primary"
+            fullWidth
+            icon="play"
+            loading={demoLoading}
+            onPress={() => undefined}
+          >
+            Lecture de la phrase de démonstration
+          </Button>
+          <Button
+            variant="tertiary"
+            fullWidth
+            loading
+            onPress={() => undefined}
+          >
+            Chargement sans icône initiale
+          </Button>
+        </View>
+
+        <View style={sectionStyle}>
+          <Text variant="subheading">Button — texte multiligne</Text>
+          <Button
+            variant="primary"
+            fullWidth
+            icon="bookOpen"
+            onPress={() => undefined}
+          >
+            Apprendre cette phrase et découvrir d’autres expressions utiles
+            pour une conversation quotidienne
+          </Button>
+          <Button
+            variant="secondary"
+            size="small"
+            fullWidth
+            icon="arrowRight"
+            iconPosition="right"
+            onPress={() => undefined}
+          >
+            Continuer vers le prochain exercice de pratique orale
+          </Button>
+        </View>
 
         <View style={sectionStyle}>
           <Text variant="subheading">Variantes</Text>
@@ -135,6 +277,15 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     padding: spacing.lg,
     borderRadius: radii.md,
+  },
+  buttonGroup: {
+    gap: spacing.sm,
+  },
+  buttonRow: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: spacing.sm,
   },
   colorSample: {
     padding: spacing.sm,
