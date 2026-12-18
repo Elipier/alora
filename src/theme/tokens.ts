@@ -1,3 +1,5 @@
+import type { ColorValue } from "react-native";
+
 export const palette = {
   deepTeal: "#174C4F",
   ivory: "#FBF7EC",
@@ -31,6 +33,10 @@ export type ThemeColors = {
   tabInactive: string;
   overlay: string;
 };
+
+export type ThemeColor =
+  | keyof ThemeColors
+  | Extract<NonNullable<ColorValue>, string | number>;
 
 export const textColorRoles = {
   textPrimary: "textPrimary",
@@ -138,6 +144,8 @@ export const radii = {
   xl: 24,
   pill: 999,
 } as const;
+
+export type ThemeRadius = keyof typeof radii | number;
 
 export const elevation = {
   none: {

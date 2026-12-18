@@ -5,6 +5,7 @@ import Button, {
   type ButtonSize,
   type ButtonVariant,
 } from "../../../components/ui/Button";
+import Surface from "../../../components/ui/Surface";
 import Text, { type TextVariant } from "../../../components/ui/Text";
 import {
   radii,
@@ -51,7 +52,7 @@ export default function UIDemoScreen(): React.JSX.Element {
           Démonstration UI
         </Text>
         <Text variant="body" color="textSecondary">
-          Aperçu des composants Text et Button d’Alora.
+          Aperçu des composants Text, Button et Surface d’Alora.
         </Text>
 
         <View style={sectionStyle}>
@@ -184,6 +185,135 @@ export default function UIDemoScreen(): React.JSX.Element {
         </View>
 
         <View style={sectionStyle}>
+          <Text variant="subheading">Surface — apparence et contenu</Text>
+
+          <View style={styles.surfaceExample}>
+            <Text variant="caption" color="textSecondary">
+              Défaut — transparent, sans bordure
+            </Text>
+            <View
+              style={[
+                styles.surfaceBackdrop,
+                {
+                  backgroundColor: themeColors.accentSubtle,
+                  borderColor: themeColors.borderStrong,
+                },
+              ]}
+            >
+              <Surface style={styles.surfaceDefault}>
+                <Text variant="body">Le fond du cadre reste visible</Text>
+              </Surface>
+            </View>
+          </View>
+
+          <View style={styles.surfaceExample}>
+            <Text variant="caption" color="textSecondary">
+              Fond — token « surface »
+            </Text>
+            <Surface backgroundColor="surface" style={styles.surfaceSample}>
+              <Text variant="body">Surface du thème</Text>
+            </Surface>
+          </View>
+
+          <View style={styles.surfaceExample}>
+            <Text variant="caption" color="textSecondary">
+              Fond — couleur personnalisée
+            </Text>
+            <Surface
+              backgroundColor="#F5E6D3"
+              style={styles.surfaceSample}
+            >
+              <Text variant="body">#F5E6D3</Text>
+            </Surface>
+          </View>
+
+          <View style={styles.surfaceExample}>
+            <Text variant="caption" color="textSecondary">
+              Bordure — couleur accent, épaisseur par défaut
+            </Text>
+            <Surface
+              borderColor="accent"
+              style={styles.surfaceSample}
+            >
+              <Text variant="body">Bordure de 1 dp</Text>
+            </Surface>
+          </View>
+
+          <View style={styles.surfaceExample}>
+            <Text variant="caption" color="textSecondary">
+              Bordure — épaisseur personnalisée
+            </Text>
+            <Surface
+              borderColor="accent"
+              borderWidth={3}
+              style={styles.surfaceSample}
+            >
+              <Text variant="body">Bordure de 3 dp</Text>
+            </Surface>
+          </View>
+
+          <View style={styles.surfaceExample}>
+            <Text variant="caption" color="textSecondary">
+              Rayon — token « md »
+            </Text>
+            <Surface
+              backgroundColor="surfaceElevated"
+              borderColor="borderStrong"
+              borderRadius="md"
+              style={styles.surfaceSample}
+            >
+              <Text variant="body">Rayon du thème</Text>
+            </Surface>
+          </View>
+
+          <View style={styles.surfaceExample}>
+            <Text variant="caption" color="textSecondary">
+              Rayon — valeur numérique de 20 dp
+            </Text>
+            <Surface
+              backgroundColor="accentSubtle"
+              borderColor="accent"
+              borderRadius={20}
+              style={styles.surfaceSample}
+            >
+              <Text variant="body">Rayon de 20 dp</Text>
+            </Surface>
+          </View>
+
+          <View style={styles.surfaceExample}>
+            <Text variant="caption" color="textSecondary">
+              Enfants — Text et Button
+            </Text>
+            <Surface
+              backgroundColor="surfaceElevated"
+              borderColor="border"
+              borderRadius="sm"
+              style={styles.surfaceSample}
+            >
+              <View style={styles.surfaceChildren}>
+                <Text variant="body">Le contenu reste fourni par les enfants.</Text>
+                <Button size="small" onPress={() => undefined}>
+                  Action de démonstration
+                </Button>
+              </View>
+            </Surface>
+          </View>
+
+          <View style={styles.surfaceExample}>
+            <Text variant="caption" color="textSecondary">
+              Mise en page — width, margin et alignSelf
+            </Text>
+            <Surface
+              backgroundColor="accentSubtle"
+              borderColor="accent"
+              style={styles.surfaceLayout}
+            >
+              <Text variant="body">Largeur 75 %, centré</Text>
+            </Surface>
+          </View>
+        </View>
+
+        <View style={sectionStyle}>
           <Text variant="subheading">Variantes</Text>
           {variants.map((variant) => (
             <Text key={variant} variant={variant}>
@@ -290,5 +420,32 @@ const styles = StyleSheet.create({
   colorSample: {
     padding: spacing.sm,
     borderRadius: radii.sm,
+  },
+  surfaceExample: {
+    gap: spacing.xs,
+  },
+  surfaceBackdrop: {
+    padding: spacing.sm,
+    borderWidth: 1,
+    borderStyle: "dashed",
+    borderRadius: radii.sm,
+  },
+  surfaceDefault: {
+    width: "100%",
+    minHeight: 44,
+  },
+  surfaceSample: {
+    width: "100%",
+    minHeight: 44,
+  },
+  surfaceChildren: {
+    padding: spacing.sm,
+    gap: spacing.sm,
+  },
+  surfaceLayout: {
+    width: "75%",
+    minHeight: 44,
+    marginTop: spacing.sm,
+    alignSelf: "center",
   },
 });
